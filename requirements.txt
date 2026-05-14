@@ -1,0 +1,7 @@
+customtkinter
+mediapipe
+numpy
+opencv-python
+Pillow
+pygame
+ultralytics

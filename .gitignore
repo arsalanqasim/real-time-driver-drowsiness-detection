@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Local/editor files
+.idea/
+.vscode/
+*.log
+.DS_Store
+Thumbs.db
+
+# Training outputs and generated artifacts
+runs/
+*.cache
+
+# Datasets are external artifacts
+dataset/train/
+dataset/valid/
+dataset/test/
+dataset/hard_negatives/*.jpg
+dataset/hard_negatives/*.txt
+
+# Model/checkpoint artifacts
+models/*.pt
+models/*.onnx
+models/*.engine
+models/*.tflite
+models/*.torchscript
+models/*.mlmodel
+*.weights
+
+# Keep placeholder directories
+!models/.gitkeep
+!dataset/.gitkeep
+!dataset/hard_negatives/.gitkeep
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/

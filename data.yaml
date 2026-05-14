@@ -1,0 +1,17 @@
+# Dataset Configuration
+path: . # Root dir (where this data.yaml is)
+train: dataset/train/images
+val: dataset/valid/images
+test: dataset/test/images
+
+# Classes
+nc: 2
+names: ['awake', 'drowsy']
+
+# Roboflow Metadata
+roboflow:
+  workspace: public-i0kup
+  project: drowsiness-detection-cntmz-izq7w-ns1ff
+  version: 1
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/public-i0kup/drowsiness-detection-cntmz-izq7w-ns1ff/dataset/1
