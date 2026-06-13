@@ -4,4 +4,4 @@ numpy
 opencv-python
 Pillow
 pygame
-ultralytics
+onnxruntime
