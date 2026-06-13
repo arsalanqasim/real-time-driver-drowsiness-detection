@@ -245,7 +245,7 @@ class DrowsinessLogic:
             
         rmat, _ = cv2.Rodrigues(rot_vec)
         angles, _, _, _, _, _ = cv2.RQDecomp3x3(rmat)
-        pitch = float(angles[0] * 360)
+        pitch = float(angles[0])
         return pitch
 
     # --- YOLO ONNX Inference Runner ---
@@ -365,17 +365,12 @@ class DrowsinessLogic:
             # Check for driver distraction or absence
             if self.no_face_frames > config.NO_FACE_LIMIT:
                 attention_required = True
-                status = "DRIVER ABSENT"
             elif face_detected and (pitch > self.calibration.pitch_threshold_high or pitch < self.calibration.pitch_threshold_low):
                 attention_required = True
-                status = "DISTRACTED (PITCH)"
-            
-            if attention_required:
-                alarm_level = 1
                 
             # Check for drowsiness
             is_drowsy_logic = False
-            if not attention_required:
+            if face_detected:
                 if ear < self.calibration.ear_threshold:
                     is_drowsy_logic = True
                     status = "DROWSY (EAR)"
@@ -398,6 +393,14 @@ class DrowsinessLogic:
                 self.yolo_drowsy_frames = max(0, self.yolo_drowsy_frames - 1)
                 if not self.sos_active:
                     self.drowsy_start_time = None
+                    
+            # If drowsiness alarm is not triggered, let distraction warning persist
+            if alarm_level < 2 and attention_required:
+                alarm_level = 1
+                if self.no_face_frames > config.NO_FACE_LIMIT:
+                    status = "DRIVER ABSENT"
+                else:
+                    status = "DISTRACTED (PITCH)"
             
             # SOS State Actions (Decoupled Observer Notification)
             if self.sos_active:
